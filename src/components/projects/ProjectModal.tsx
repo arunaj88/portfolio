@@ -115,17 +115,22 @@ export function ProjectModal({ project, onClose }: Props) {
                   ))}
                 </ul>
 
-                {project.link && (
-                  <a
-                    href={project.link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-accent-fg transition-opacity hover:opacity-90"
-                  >
-                    View on {project.link.label}
-                    <span className="sr-only"> (opens in a new tab)</span>
-                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                  </a>
+                {project.links && project.links.length > 0 && (
+                  <div className="mt-8 flex flex-wrap gap-3">
+                    {project.links.map((link) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-accent-fg transition-opacity hover:opacity-90"
+                      >
+                        View on {link.label}
+                        <span className="sr-only"> (opens in a new tab)</span>
+                        <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                      </a>
+                    ))}
+                  </div>
                 )}
 
                 {project.tech.length > 0 && (

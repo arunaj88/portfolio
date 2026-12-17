@@ -73,18 +73,19 @@ export function Projects() {
                       <span />
                     )}
                     <div className="flex flex-wrap items-center gap-2">
-                    {project.link && (
+                    {project.links?.map((link) => (
                       <a
-                        href={project.link.href}
+                        key={link.href}
+                        href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-sm font-medium text-accent-fg transition-opacity hover:opacity-90"
                       >
-                        {project.link.label}
+                        {link.label}
                         <span className="sr-only"> listing for {project.title} (opens in a new tab)</span>
                         <ExternalLink className="h-4 w-4" aria-hidden="true" />
                       </a>
-                    )}
+                    ))}
                     <button
                       type="button"
                       onClick={(e) => {

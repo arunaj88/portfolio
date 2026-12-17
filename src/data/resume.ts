@@ -83,8 +83,8 @@ export type Project = {
   features: string[];
   /** Only list technologies stated in the resume for this project. */
   tech: string[];
-  /** Optional public link, e.g. an app store listing. Only add real, published links. */
-  link?: { label: string; href: string };
+  /** Optional public links, e.g. app store listings. Only add real, published links. */
+  links?: { label: string; href: string }[];
   mockup: ProjectMockupKind;
   /** Accent hue used for the illustrative mockup. */
   accent: "teal" | "cyan" | "sky" | "emerald";
@@ -303,20 +303,20 @@ export const projects: Project[] = [
     title: "communicatr",
     subtitle: "Business-to-customer communication app",
     description:
-      "A communication app that connects a business directly with its customers, published on Google Play.",
+      "A communication app that connects a business directly with its customers, published on the App Store and Google Play.",
     overview:
       "communicatr gives a company a direct, personalised communication channel with its customer base. It is designed as the first point of contact and a single gateway to every part of the company's digital presence.",
     features: [
       "Direct communication between a business and its customers",
       "Single gateway to a company's digital channels",
       "Personalised customer connectivity",
-      "Published on Google Play",
+      "Available on iOS (App Store) and Android (Google Play)",
     ],
     tech: [],
-    link: {
-      label: "Google Play",
-      href: "https://play.google.com/store/apps/details?id=oncomz.communicatr.business",
-    },
+    links: [
+      { label: "App Store", href: "https://apps.apple.com/ae/app/communicatr/id6752856627" },
+      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=oncomz.communicatr.business" },
+    ],
     mockup: "business",
     accent: "sky",
   },

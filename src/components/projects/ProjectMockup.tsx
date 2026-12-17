@@ -4,6 +4,7 @@ import {
   BarChart3,
   Building2,
   Megaphone,
+  UserRound,
   Send,
   CalendarCheck,
   Heart,
@@ -196,12 +197,47 @@ function BusinessScreen() {
   );
 }
 
+function CrmScreen() {
+  const clients = [0.9, 0.7, 0.8, 0.6];
+  return (
+    <div className="space-y-2.5">
+      <div className="flex gap-1">
+        {["Clients", "Messages"].map((t, i) => (
+          <span
+            key={t}
+            className="rounded-full px-2 py-0.5 text-[7px] font-medium"
+            style={i === 0 ? { background: "var(--p-a)", color: "#04201d" } : { border: "1px solid var(--line)", color: "var(--muted)" }}
+          >
+            {t}
+          </span>
+        ))}
+      </div>
+      {clients.map((w, i) => (
+        <div key={i} className="flex items-center gap-2 rounded-lg border border-line p-1.5">
+          <span
+            className="flex h-5 w-5 items-center justify-center rounded-full"
+            style={{ background: "color-mix(in srgb, var(--p-a) 20%, transparent)", color: "var(--p-a)" }}
+          >
+            <UserRound className="h-3 w-3" />
+          </span>
+          <div className="flex-1 space-y-1">
+            <Bar w={`${w * 70}%`} />
+            <Bar w={`${w * 45}%`} className="opacity-60" />
+          </div>
+          {i < 2 && <span className="h-1.5 w-1.5 rounded-full" style={{ background: "var(--p-a)" }} />}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 const screens: Record<Project["mockup"], () => React.ReactElement> = {
   chat: ChatScreen,
   community: CommunityScreen,
   marketplace: MarketplaceScreen,
   finance: FinanceScreen,
   business: BusinessScreen,
+  crm: CrmScreen,
 };
 
 /** Conceptual phone mockup — illustrative only, not a real screenshot. */

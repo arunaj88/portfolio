@@ -72,7 +72,7 @@ export type Experience = {
   tags: string[];
 };
 
-export type ProjectMockupKind = "chat" | "community" | "marketplace" | "finance" | "business";
+export type ProjectMockupKind = "chat" | "community" | "marketplace" | "finance" | "business" | "crm";
 
 export type Project = {
   slug: string;
@@ -319,6 +319,27 @@ export const projects: Project[] = [
     ],
     mockup: "business",
     accent: "sky",
+  },
+  {
+    slug: "iceburg-communicatr",
+    title: "iceburg communicatr",
+    subtitle: "Client relationship management app",
+    description:
+      "A client relationship management tool for effective communication between a business and its clients, on iOS and Android.",
+    overview:
+      "iceburg communicatr is built around the most important part of the transaction between a business and its clients: effective communication. It is a client relationship management tool designed to make that communication powerful and efficient.",
+    features: [
+      "Client relationship management for businesses",
+      "Communication between a business and its clients",
+      "Available on iPhone and iPad (App Store) and Android (Google Play)",
+    ],
+    tech: [],
+    links: [
+      { label: "App Store", href: "https://apps.apple.com/ae/app/iceburg-communicatr/id6752775198" },
+      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.oncomz.communicatruser.iceburg" },
+    ],
+    mockup: "crm",
+    accent: "emerald",
   },
   {
     slug: "beonchat",

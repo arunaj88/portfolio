@@ -1,6 +1,8 @@
 # Arun Jayakumar — Portfolio
 
 Personal portfolio for a Senior Mobile Engineer (Flutter & iOS).
+
+**Live site:** https://arunjayakumar-portfolio.vercel.app
 Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS v4**, **Framer Motion** and **Lucide** icons.
 
 All content comes from the resume, and lives in a single typed file: `src/data/resume.ts`.

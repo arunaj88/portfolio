@@ -1,0 +1,395 @@
+/**
+ * Single source of truth for all portfolio content.
+ * Everything here is taken from the resume (public/resume.pdf).
+ * Edit this file to update the site — components read from it.
+ */
+
+// ---------- Types ----------
+
+export type SocialLinks = {
+  /** Full URL, e.g. https://www.linkedin.com/in/your-handle. Leave empty to hide. */
+  linkedin: string;
+  /** Full URL, e.g. https://github.com/your-handle. Leave empty to hide. */
+  github: string;
+};
+
+export type Profile = {
+  name: string;
+  initials: string;
+  title: string;
+  headline: string;
+  intro: string;
+  yearsOfExperience: string;
+  location: string;
+  availability: string;
+  email: string;
+  phone: string;
+  /** Phone number in E.164 format for the tel: link */
+  phoneHref: string;
+  resumePath: string;
+  languages: string[];
+  social: SocialLinks;
+};
+
+export type FocusArea = {
+  title: string;
+  description: string;
+  icon:
+    | "building"
+    | "flutter"
+    | "apple"
+    | "layers"
+    | "store"
+    | "messages"
+    | "users"
+    | "sparkles";
+};
+
+export type SkillGroup = {
+  title: string;
+  icon:
+    | "flutter"
+    | "state"
+    | "apple"
+    | "store"
+    | "server"
+    | "shield"
+    | "test"
+    | "tools"
+    | "ai";
+  skills: string[];
+};
+
+export type Experience = {
+  role: string;
+  company: string;
+  location: string;
+  start: string;
+  end: string;
+  current?: boolean;
+  summary?: string;
+  highlights: string[];
+  tags: string[];
+};
+
+export type ProjectMockupKind = "chat" | "community" | "marketplace" | "finance";
+
+export type Project = {
+  slug: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  overview: string;
+  features: string[];
+  /** Only list technologies stated in the resume for this project. */
+  tech: string[];
+  mockup: ProjectMockupKind;
+  /** Accent hue used for the illustrative mockup. */
+  accent: "teal" | "cyan" | "sky" | "emerald";
+};
+
+export type Education = {
+  degree: string;
+  institution: string;
+  start: string;
+  end: string;
+  courses: string[];
+};
+
+// ---------- Data ----------
+
+export const profile: Profile = {
+  name: "Arun Jayakumar",
+  initials: "AJ",
+  title: "Senior Mobile Engineer – Flutter & iOS",
+  headline: "Building Scalable Mobile Experiences with Flutter & iOS",
+  intro:
+    "Senior Mobile Engineer with 7+ years of experience building and shipping enterprise-scale mobile applications. I focus on Flutter, Dart and native iOS — from clean, testable architecture to App Store releases — and currently lead enterprise Flutter applications serving a user base of 40,000+.",
+  yearsOfExperience: "7+",
+  location: "Dubai, United Arab Emirates",
+  availability: "Available to join immediately",
+  email: "arunjayan04@gmail.com",
+  phone: "+971 58 855 0906",
+  phoneHref: "+971588550906",
+  resumePath: "/resume.pdf",
+  languages: ["English", "Hindi", "Malayalam"],
+  social: {
+    // Add your real profile URLs here. Empty strings are hidden on the site.
+    linkedin: "",
+    github: "",
+  },
+};
+
+export const aboutParagraphs: string[] = [
+  "I'm a Senior Mobile Engineer with 7+ years of experience designing, building and maintaining enterprise mobile applications. My primary focus is Flutter and Dart, with deep hands-on experience in native iOS — Swift, UIKit, SwiftUI, Xcode and CocoaPods.",
+  "At Dio Software Solutions in Dubai, I lead the design and development of enterprise Flutter applications with a primary focus on iOS, serving a user base of 40,000+. I own the full iOS release cycle — builds, certificates, provisioning profiles, code signing, TestFlight and App Store deployments.",
+  "Beyond shipping features, I care about maintainable architecture, automated testing and CI/CD quality gates, mentoring engineers through coaching and code reviews, and using generative AI tools responsibly — with rigorous verification of everything they produce.",
+];
+
+export const focusAreas: FocusArea[] = [
+  {
+    title: "Enterprise mobile apps",
+    description:
+      "Designing, building and maintaining enterprise-scale mobile applications end to end.",
+    icon: "building",
+  },
+  {
+    title: "Flutter & Dart",
+    description:
+      "Reusable widget libraries, responsive UI and cross-platform clean architecture.",
+    icon: "flutter",
+  },
+  {
+    title: "Native iOS",
+    description:
+      "Swift, UIKit and SwiftUI integration, iOS lifecycle and Apple Human Interface Guidelines.",
+    icon: "apple",
+  },
+  {
+    title: "Scalable architecture",
+    description:
+      "Clean Architecture and the right state management per feature for maintainability and testability.",
+    icon: "layers",
+  },
+  {
+    title: "App Store delivery",
+    description:
+      "Xcode builds, certificates, provisioning, code signing, TestFlight and App Store Connect releases.",
+    icon: "store",
+  },
+  {
+    title: "Real-time messaging",
+    description:
+      "WebSockets, Firebase Cloud Messaging and APNs for real-time and push communication.",
+    icon: "messages",
+  },
+  {
+    title: "Leadership & mentoring",
+    description:
+      "Coaching junior engineers, code reviews, sprint planning and blameless incident postmortems.",
+    icon: "users",
+  },
+  {
+    title: "AI-assisted development",
+    description:
+      "Generative AI for code generation, refactoring, tests and review — always rigorously verified.",
+    icon: "sparkles",
+  },
+];
+
+export const skillGroups: SkillGroup[] = [
+  {
+    title: "Flutter",
+    icon: "flutter",
+    skills: ["Flutter", "Dart", "Clean Architecture", "Responsive UI", "Reusable Widgets"],
+  },
+  {
+    title: "State Management",
+    icon: "state",
+    skills: ["BLoC", "Provider", "Riverpod", "GetX"],
+  },
+  {
+    title: "Native iOS",
+    icon: "apple",
+    skills: ["Swift", "UIKit", "SwiftUI", "Xcode", "CocoaPods", "iOS Lifecycle", "Apple HIG"],
+  },
+  {
+    title: "App Store & Releases",
+    icon: "store",
+    skills: [
+      "App Store Connect",
+      "TestFlight",
+      "Code Signing",
+      "Certificates",
+      "Provisioning Profiles",
+    ],
+  },
+  {
+    title: "Backend & Messaging",
+    icon: "server",
+    skills: ["REST APIs", "Microservices", "WebSockets", "Firebase", "FCM", "APNs"],
+  },
+  {
+    title: "Security",
+    icon: "shield",
+    skills: ["OAuth", "Token-based Authentication", "Keychain", "Secure Storage"],
+  },
+  {
+    title: "Testing & Quality",
+    icon: "test",
+    skills: [
+      "Unit Testing",
+      "Widget Testing",
+      "Integration Testing",
+      "TDD",
+      "Performance Optimization",
+    ],
+  },
+  {
+    title: "Tools",
+    icon: "tools",
+    skills: ["Git", "CI/CD", "MySQL", "Crashlytics", "Analytics"],
+  },
+  {
+    title: "AI",
+    icon: "ai",
+    skills: [
+      "AI-assisted Code Generation",
+      "Refactoring",
+      "Test Creation",
+      "Code Review",
+    ],
+  },
+];
+
+export const experiences: Experience[] = [
+  {
+    role: "Senior Software Engineer – Mobile & AI",
+    company: "Dio Software Solutions DMCC",
+    location: "Dubai, UAE",
+    start: "Jan 2019",
+    end: "Present",
+    current: true,
+    summary:
+      "Lead the design, development and maintenance of enterprise mobile applications using Flutter and Dart, with a primary focus on iOS, serving a user base of 40,000+.",
+    highlights: [
+      "Build reusable, scalable, high-performance UI components and widget libraries aligned with Apple Human Interface Guidelines.",
+      "Manage the full iOS release cycle: Xcode builds, provisioning profiles, certificates, code signing, TestFlight distribution and App Store deployments.",
+      "Integrate Flutter apps with native iOS modules using Swift, UIKit/SwiftUI concepts and CocoaPods, ensuring stability across iOS versions and devices.",
+      "Implement state management with BLoC, Provider, Riverpod and GetX, choosing the right approach per feature.",
+      "Design and integrate RESTful APIs; collaborate with backend teams on mobile middleware, microservices and orchestration layers.",
+      "Integrate Firebase services and APNs via Firebase Cloud Messaging, plus WebSockets for real-time messaging.",
+      "Implement secure authentication and data protection: token-based auth, secure storage and secure coding standards.",
+      "Write unit, widget and integration tests; drove adoption of TDD and CI/CD pipelines with automated testing quality gates.",
+      "Mentor junior engineers through coaching and code reviews; contribute to sprint planning and backlog refinement.",
+      "Troubleshoot production issues within SLAs as part of on-call rotation and lead blameless incident postmortems.",
+      "Use generative AI tools for code generation, refactoring and automated test creation, with rigorous verification of all output.",
+    ],
+    tags: ["Flutter", "Dart", "Swift", "BLoC", "Riverpod", "Firebase", "APNs", "WebSockets", "CI/CD"],
+  },
+  {
+    role: "Mobile Application Developer",
+    company: "Lean Transition Solutions",
+    location: "India",
+    start: "Nov 2017",
+    end: "Oct 2018",
+    highlights: [
+      "Developed mobile applications using Flutter, Dart and native iOS/Android frameworks.",
+      "Integrated Firebase, Google Maps, push notifications (APNs/FCM) and third-party SDKs.",
+      "Implemented unit testing and automated testing practices to improve release quality.",
+      "Collaborated with cross-functional teams in an Agile environment.",
+    ],
+    tags: ["Flutter", "Dart", "iOS", "Android", "Firebase", "Google Maps"],
+  },
+  {
+    role: "Mobile Application Developer",
+    company: "Twixt Technologies",
+    location: "India",
+    start: "Feb 2017",
+    end: "Oct 2017",
+    highlights: [
+      "Developed and maintained iOS and Android applications.",
+      "Ensured code quality through debugging, testing and performance optimization.",
+    ],
+    tags: ["iOS", "Android", "Testing"],
+  },
+];
+
+export const projects: Project[] = [
+  {
+    slug: "beonchat",
+    title: "BeonChat",
+    subtitle: "Business communication platform",
+    description:
+      "A business directory combined with real-time chat, letting customers find and instantly connect with businesses.",
+    overview:
+      "BeonChat combines a searchable business directory with integrated real-time chat. Customers can discover businesses and reach out instantly for inquiries, feedback and appointments — all in one conversation thread.",
+    features: [
+      "Business directory for discovering businesses",
+      "Integrated real-time chat",
+      "Customer inquiries and feedback",
+      "Appointment requests through chat",
+    ],
+    tech: [],
+    mockup: "chat",
+    accent: "teal",
+  },
+  {
+    slug: "mentoryou",
+    title: "MentorYou (MUnity)",
+    subtitle: "Mentoring community app",
+    description:
+      "A mentoring community with forums, article sharing, discussions, Q&A and gamified badges and points.",
+    overview:
+      "MentorYou (MUnity) is a mentoring community app where members learn from one another through forums, shared articles, discussions and Q&A — with gamified profile badges and points to encourage participation.",
+    features: [
+      "Community forums and discussions",
+      "Article sharing",
+      "Questions & answers",
+      "Gamified profile badges and points",
+    ],
+    tech: [],
+    mockup: "community",
+    accent: "cyan",
+  },
+  {
+    slug: "hoxads",
+    title: "HOXADS",
+    subtitle: "All-in-one mobile platform",
+    description:
+      "One app combining matrimony services, a buy/sell marketplace and on-demand service booking.",
+    overview:
+      "HOXADS brings three services into a single mobile platform: matrimony services, a marketplace for buying and selling, and on-demand service booking.",
+    features: [
+      "Matrimony services",
+      "Buy & sell marketplace",
+      "On-demand service booking",
+    ],
+    tech: [],
+    mockup: "marketplace",
+    accent: "sky",
+  },
+  {
+    slug: "moneymate",
+    title: "MoneyMate",
+    subtitle: "Personal & household finance app",
+    description:
+      "An offline-first, cross-platform expense tracker with two-way SQLite ⇄ Cloud Firestore sync and shared household budgets.",
+    overview:
+      "MoneyMate is a cross-platform personal and household finance app that keeps working without a connection. Data lives in a local SQLite database and syncs both ways with Cloud Firestore. Partners can share a household budget while keeping their own finances private.",
+    features: [
+      "Offline-first expense tracking",
+      "Two-way SQLite and Cloud Firestore synchronization",
+      "Shared household budgets with private personal finances",
+      "Savings goals",
+      "Recurring transactions",
+      "Money lent with EMI schedules and statements",
+      "Reports, budget alerts and push notifications",
+    ],
+    tech: ["Flutter", "Dart", "Firebase", "SQLite"],
+    mockup: "finance",
+    accent: "emerald",
+  },
+];
+
+export const education: Education[] = [
+  {
+    degree: "Bachelor of Science in Computer Science",
+    institution: "Baselios Mathews II College of Engineering",
+    start: "2011",
+    end: "2015",
+    courses: ["Data Structures", "Web Development", "Databases", "Software Engineering"],
+  },
+];
+
+export const navItems = [
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "skills", label: "Skills" },
+  { id: "experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
+  { id: "education", label: "Education" },
+  { id: "contact", label: "Contact" },
+] as const;
+
+export type SectionId = (typeof navItems)[number]["id"];

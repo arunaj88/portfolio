@@ -1,6 +1,6 @@
 /**
  * Single source of truth for all portfolio content.
- * Everything here is taken from the resume (public/resume.pdf).
+ * Content is taken from the resume (public/resume.pdf), plus skills Arun has confirmed directly.
  * Edit this file to update the site — components read from it.
  */
 
@@ -56,7 +56,10 @@ export type SkillGroup = {
     | "shield"
     | "test"
     | "tools"
-    | "ai";
+    | "ai"
+    | "payments"
+    | "analytics"
+    | "users";
   skills: string[];
 };
 
@@ -181,14 +184,14 @@ export const focusAreas: FocusArea[] = [
 
 export const skillGroups: SkillGroup[] = [
   {
-    title: "Flutter",
+    title: "Flutter & Android",
     icon: "flutter",
-    skills: ["Flutter", "Dart", "Clean Architecture", "Responsive UI", "Reusable Widgets"],
+    skills: ["Flutter", "Dart", "Android", "Kotlin", "Responsive UI", "Reusable Widgets", "Localization"],
   },
   {
-    title: "State Management",
+    title: "Architecture & State",
     icon: "state",
-    skills: ["BLoC", "Provider", "Riverpod", "GetX"],
+    skills: ["Clean Architecture", "MVVM", "MVC", "SOLID", "BLoC", "Provider", "Riverpod", "GetX"],
   },
   {
     title: "Native iOS",
@@ -196,7 +199,7 @@ export const skillGroups: SkillGroup[] = [
     skills: ["Swift", "UIKit", "SwiftUI", "Xcode", "CocoaPods", "iOS Lifecycle", "Apple HIG"],
   },
   {
-    title: "App Store & Releases",
+    title: "Store Releases",
     icon: "store",
     skills: [
       "App Store Connect",
@@ -204,17 +207,55 @@ export const skillGroups: SkillGroup[] = [
       "Code Signing",
       "Certificates",
       "Provisioning Profiles",
+      "Google Play Console",
     ],
   },
   {
-    title: "Backend & Messaging",
+    title: "Backend & Real-time",
     icon: "server",
-    skills: ["REST APIs", "Microservices", "WebSockets", "Firebase", "FCM", "APNs"],
+    skills: [
+      "REST APIs",
+      "Microservices",
+      "WebSockets",
+      "Socket.IO",
+      "Firebase",
+      "Cloud Firestore",
+      "Firebase Auth",
+      "FCM",
+      "APNs",
+      "Deep Linking",
+      "Universal Links",
+      "Google Maps",
+      "SQLite",
+      "Hive",
+    ],
   },
   {
     title: "Security",
     icon: "shield",
-    skills: ["OAuth", "Token-based Authentication", "Keychain", "Secure Storage"],
+    skills: [
+      "OAuth",
+      "Token-based Authentication",
+      "RSA Encryption",
+      "AES-GCM Encryption",
+      "Biometric Authentication",
+      "Social Login",
+      "Keychain",
+      "Secure Storage",
+    ],
+  },
+  {
+    title: "Payments & Hardware",
+    icon: "payments",
+    skills: [
+      "Stripe",
+      "Razorpay",
+      "N-Genius",
+      "Thermal Printers",
+      "Wi-Fi Printers",
+      "Barcode Scanning",
+      "QR Code Scanning",
+    ],
   },
   {
     title: "Testing & Quality",
@@ -230,17 +271,49 @@ export const skillGroups: SkillGroup[] = [
   {
     title: "Tools",
     icon: "tools",
-    skills: ["Git", "CI/CD", "MySQL", "Crashlytics", "Analytics"],
+    skills: [
+      "Git",
+      "Bitbucket",
+      "CI/CD",
+      "Fastlane",
+      "Codemagic",
+      "GitHub Actions",
+      "Android Studio",
+      "VS Code",
+      "MySQL",
+    ],
+  },
+  {
+    title: "Analytics & Monitoring",
+    icon: "analytics",
+    skills: [
+      "Firebase Analytics",
+      "Google Analytics 4",
+      "Crashlytics",
+      "Google AdMob",
+      "Adjust",
+      "Facebook Pixel",
+    ],
   },
   {
     title: "AI",
     icon: "ai",
     skills: [
+      "Google Gemini",
+      "OpenAI API",
+      "LLM Integration",
+      "Prompt Engineering",
+      "AI Chatbots",
       "AI-assisted Code Generation",
       "Refactoring",
       "Test Creation",
       "Code Review",
     ],
+  },
+  {
+    title: "Leadership & Agile",
+    icon: "users",
+    skills: ["Mentoring", "Code Reviews", "Agile / Scrum", "Sprint Planning", "Jira", "Slack"],
   },
 ];
 

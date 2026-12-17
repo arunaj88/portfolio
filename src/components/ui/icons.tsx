@@ -2,6 +2,8 @@ import {
   Apple,
   BrainCircuit,
   Building2,
+  ChartColumn,
+  CreditCard,
   FlaskConical,
   Layers,
   MessagesSquare,
@@ -50,6 +52,9 @@ export const skillIcons: Record<SkillGroup["icon"], IconComponent> = {
   test: FlaskConical,
   tools: Wrench,
   ai: BrainCircuit,
+  payments: CreditCard,
+  analytics: ChartColumn,
+  users: Users,
 };
 
 export function LinkedInIcon(props: React.SVGProps<SVGSVGElement>) {

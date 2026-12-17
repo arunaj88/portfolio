@@ -30,8 +30,8 @@ export default function OpengraphImage() {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              background: "linear-gradient(135deg, #fbbf24, #fb923c)",
-              color: "#261400",
+              background: "linear-gradient(135deg, #facc15, #ea580c)",
+              color: "#2a1a00",
               fontSize: 32,
               fontWeight: 700,
             }}
@@ -47,7 +47,7 @@ export default function OpengraphImage() {
           <div style={{ fontSize: 64, fontWeight: 700, lineHeight: 1.1, maxWidth: 980 }}>
             Building Scalable Mobile Experiences with Flutter &amp; iOS
           </div>
-          <div style={{ fontSize: 28, color: "#fbbf24" }}>{profile.title}</div>
+          <div style={{ fontSize: 28, color: "#facc15" }}>{profile.title}</div>
         </div>
         <div style={{ display: "flex", gap: 16, fontSize: 22, color: "#9aa8bc" }}>
           <span>{profile.yearsOfExperience} years experience</span>

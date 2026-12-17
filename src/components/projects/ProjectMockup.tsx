@@ -21,10 +21,10 @@ import {
 } from "lucide-react";
 
 export const accentColors: Record<Project["accent"], { a: string; b: string }> = {
-  amber: { a: "#fbbf24", b: "#f97316" },
-  orange: { a: "#fb923c", b: "#ef4444" },
-  gold: { a: "#facc15", b: "#fb923c" },
-  coral: { a: "#fb7185", b: "#fbbf24" },
+  gold: { a: "#facc15", b: "#ea580c" },
+  copper: { a: "#ea580c", b: "#facc15" },
+  bronze: { a: "#d97706", b: "#f97316" },
+  honey: { a: "#fde047", b: "#fb923c" },
 };
 
 /** Line placeholder */

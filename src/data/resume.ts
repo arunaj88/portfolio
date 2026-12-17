@@ -90,7 +90,7 @@ export type Project = {
   links?: { label: string; href: string }[];
   mockup: ProjectMockupKind;
   /** Accent hue used for the illustrative mockup. */
-  accent: "amber" | "orange" | "gold" | "coral";
+  accent: "gold" | "copper" | "bronze" | "honey";
 };
 
 export type Education = {
@@ -391,7 +391,7 @@ export const projects: Project[] = [
       { label: "Google Play", href: "https://play.google.com/store/apps/details?id=oncomz.communicatr.business" },
     ],
     mockup: "business",
-    accent: "gold",
+    accent: "bronze",
   },
   {
     slug: "iceburg-communicatr",
@@ -412,7 +412,7 @@ export const projects: Project[] = [
       { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.oncomz.communicatruser.iceburg" },
     ],
     mockup: "crm",
-    accent: "coral",
+    accent: "honey",
   },
   {
     slug: "beonchat",
@@ -434,7 +434,7 @@ export const projects: Project[] = [
       { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.app.beonchat" },
     ],
     mockup: "chat",
-    accent: "amber",
+    accent: "gold",
   },
   {
     slug: "mentoryou",
@@ -452,7 +452,7 @@ export const projects: Project[] = [
     ],
     tech: [],
     mockup: "community",
-    accent: "orange",
+    accent: "copper",
   },
   {
     slug: "hoxads",
@@ -469,7 +469,7 @@ export const projects: Project[] = [
     ],
     tech: [],
     mockup: "marketplace",
-    accent: "gold",
+    accent: "bronze",
   },
   {
     slug: "moneymate",
@@ -490,7 +490,7 @@ export const projects: Project[] = [
     ],
     tech: ["Flutter", "Dart", "Firebase", "SQLite"],
     mockup: "finance",
-    accent: "coral",
+    accent: "honey",
   },
   {
     slug: "stride",
@@ -511,7 +511,7 @@ export const projects: Project[] = [
     ],
     tech: ["Flutter", "Dart", "Firebase", "Gemini AI", "Provider", "Hive"],
     mockup: "productivity",
-    accent: "orange",
+    accent: "copper",
   },
 ];
 

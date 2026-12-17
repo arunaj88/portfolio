@@ -1,9 +1,10 @@
 export type Theme = "dark" | "light";
 
-export const THEME_STORAGE_KEY = "aj-theme";
+/** Key that older versions of the site used to remember the theme. Cleared on load. */
+export const LEGACY_THEME_STORAGE_KEY = "aj-theme";
 
 /**
- * Runs before first paint to apply the saved theme and avoid a flash.
- * Dark is the default; a saved choice wins.
+ * Runs before first paint. Every visit opens in dark mode; the toggle only changes
+ * the theme for the current visit. Also clears any theme saved by an older version.
  */
-export const themeInitScript = `(function(){try{var t=localStorage.getItem('${THEME_STORAGE_KEY}');if(t!=='light'&&t!=='dark'){t='dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
+export const themeInitScript = `(function(){document.documentElement.setAttribute('data-theme','dark');try{localStorage.removeItem('${LEGACY_THEME_STORAGE_KEY}');}catch(e){}})();`;

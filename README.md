@@ -138,6 +138,7 @@ prefilled draft. The site never says a message was sent.
 ### Colors
 All colors are CSS variables at the top of `src/app/globals.css`:
 `:root` is the dark theme (default) and `[data-theme="light"]` is the light theme.
+Every visit opens in dark mode; the Light/Dark toggle applies only to the current visit (see `src/lib/theme.ts`).
 Change `--accent` / `--accent-2` to re-theme the site. Tailwind classes such as `bg-accent`
 and `text-muted` map to these variables in the `@theme inline` block.
 

@@ -2,7 +2,7 @@
 
 import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
-import { THEME_STORAGE_KEY, type Theme } from "@/lib/theme";
+import type { Theme } from "@/lib/theme";
 
 export function ThemeToggle() {
   const [theme, setTheme] = useState<Theme | null>(null);
@@ -15,11 +15,7 @@ export function ThemeToggle() {
   const toggle = () => {
     const next: Theme = theme === "light" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", next);
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, next);
-    } catch {
-      /* storage unavailable — theme still applies for this visit */
-    }
+    // Not saved: the next visit opens in dark mode again.
     setTheme(next);
   };
 

@@ -335,6 +335,10 @@ export const projects: Project[] = [
       "Appointment requests through chat",
     ],
     tech: [],
+    links: [
+      { label: "App Store", href: "https://apps.apple.com/us/app/beonchat/id1626232880" },
+      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.app.beonchat" },
+    ],
     mockup: "chat",
     accent: "teal",
   },

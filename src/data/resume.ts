@@ -115,8 +115,8 @@ export const profile: Profile = {
   languages: ["English", "Hindi", "Malayalam"],
   social: {
     // Add your real profile URLs here. Empty strings are hidden on the site.
-    linkedin: "",
-    github: "",
+    linkedin: "https://www.linkedin.com/in/arun-jayakumar-b6200813b",
+    github: "https://github.com/arunaj88",
   },
 };
 

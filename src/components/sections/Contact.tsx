@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, Copy, Mail, MapPin, Phone, Send } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { profile } from "@/data/resume";
 import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
@@ -32,6 +32,13 @@ export function Contact() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [honey, setHoney] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  // Hide the "sent" confirmation after 5 seconds.
+  useEffect(() => {
+    if (status !== "sent") return;
+    const t = window.setTimeout(() => setStatus("idle"), 5000);
+    return () => window.clearTimeout(t);
+  }, [status]);
 
   const update = (key: keyof FormState) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setValues((v) => ({ ...v, [key]: e.target.value }));

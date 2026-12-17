@@ -72,7 +72,7 @@ export type Experience = {
   tags: string[];
 };
 
-export type ProjectMockupKind = "chat" | "community" | "marketplace" | "finance";
+export type ProjectMockupKind = "chat" | "community" | "marketplace" | "finance" | "business";
 
 export type Project = {
   slug: string;
@@ -83,6 +83,8 @@ export type Project = {
   features: string[];
   /** Only list technologies stated in the resume for this project. */
   tech: string[];
+  /** Optional public link, e.g. an app store listing. Only add real, published links. */
+  link?: { label: string; href: string };
   mockup: ProjectMockupKind;
   /** Accent hue used for the illustrative mockup. */
   accent: "teal" | "cyan" | "sky" | "emerald";
@@ -296,6 +298,28 @@ export const experiences: Experience[] = [
 ];
 
 export const projects: Project[] = [
+  {
+    slug: "communicatr",
+    title: "communicatr",
+    subtitle: "Business-to-customer communication app",
+    description:
+      "A communication app that connects a business directly with its customers, published on Google Play.",
+    overview:
+      "communicatr gives a company a direct, personalised communication channel with its customer base. It is designed as the first point of contact and a single gateway to every part of the company's digital presence.",
+    features: [
+      "Direct communication between a business and its customers",
+      "Single gateway to a company's digital channels",
+      "Personalised customer connectivity",
+      "Published on Google Play",
+    ],
+    tech: [],
+    link: {
+      label: "Google Play",
+      href: "https://play.google.com/store/apps/details?id=oncomz.communicatr.business",
+    },
+    mockup: "business",
+    accent: "sky",
+  },
   {
     slug: "beonchat",
     title: "BeonChat",

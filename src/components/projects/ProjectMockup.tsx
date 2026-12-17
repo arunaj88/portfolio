@@ -2,6 +2,9 @@ import type { Project } from "@/data/resume";
 import {
   Award,
   BarChart3,
+  Building2,
+  Megaphone,
+  Send,
   CalendarCheck,
   Heart,
   MessageCircle,
@@ -158,11 +161,47 @@ function FinanceScreen() {
   );
 }
 
+function BusinessScreen() {
+  return (
+    <div className="space-y-2.5">
+      <div className="flex items-center gap-2 rounded-xl p-2" style={{ background: "linear-gradient(135deg,var(--p-a),var(--p-b))" }}>
+        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-black/20 text-white">
+          <Building2 className="h-3.5 w-3.5" />
+        </span>
+        <div className="flex-1 space-y-1">
+          <span className="block h-1.5 w-3/5 rounded-full bg-black/30" />
+          <span className="block h-1.5 w-2/5 rounded-full bg-black/20" />
+        </div>
+      </div>
+      <div className="flex items-start gap-2 rounded-lg border border-line p-2">
+        <Megaphone className="mt-0.5 h-3 w-3 shrink-0" style={{ color: "var(--p-a)" }} />
+        <div className="flex-1 space-y-1">
+          <Bar w="70%" />
+          <Bar w="90%" className="opacity-60" />
+        </div>
+      </div>
+      <div className="space-y-1.5 pt-1">
+        <div className="w-3/4 rounded-xl rounded-bl-sm bg-surface-2 px-2 py-1.5 text-[8px] text-muted">
+          Hello! How can we help?
+        </div>
+        <div className="ml-auto w-2/3 rounded-xl rounded-br-sm px-2 py-1.5 text-[8px] font-medium text-white" style={{ background: "var(--p-a)" }}>
+          I have a question.
+        </div>
+      </div>
+      <div className="flex items-center gap-1.5 rounded-full border border-line px-2 py-1">
+        <span className="h-1.5 flex-1 rounded-full bg-fg/10" />
+        <Send className="h-2.5 w-2.5" style={{ color: "var(--p-a)" }} />
+      </div>
+    </div>
+  );
+}
+
 const screens: Record<Project["mockup"], () => React.ReactElement> = {
   chat: ChatScreen,
   community: CommunityScreen,
   marketplace: MarketplaceScreen,
   finance: FinanceScreen,
+  business: BusinessScreen,
 };
 
 /** Conceptual phone mockup — illustrative only, not a real screenshot. */

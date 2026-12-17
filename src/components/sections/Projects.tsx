@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { useCallback, useRef, useState } from "react";
 import { projects, type Project } from "@/data/resume";
 import { Section } from "@/components/ui/Section";
@@ -23,7 +23,7 @@ export function Projects() {
       id="projects"
       eyebrow="Featured projects"
       title="Selected mobile products."
-      description="A selection of apps from my resume. Mockups are conceptual illustrations, not actual screenshots."
+      description="A selection of apps I have worked on. Mockups are conceptual illustrations, not actual screenshots."
     >
       <ul className="grid gap-6 md:grid-cols-2">
         {projects.map((project, i) => {
@@ -72,6 +72,19 @@ export function Projects() {
                     ) : (
                       <span />
                     )}
+                    <div className="flex flex-wrap items-center gap-2">
+                    {project.link && (
+                      <a
+                        href={project.link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-sm font-medium text-accent-fg transition-opacity hover:opacity-90"
+                      >
+                        {project.link.label}
+                        <span className="sr-only"> listing for {project.title} (opens in a new tab)</span>
+                        <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                      </a>
+                    )}
                     <button
                       type="button"
                       onClick={(e) => {
@@ -85,6 +98,7 @@ export function Projects() {
                       <span className="sr-only"> for {project.title}</span>
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </button>
+                    </div>
                   </div>
                 </div>
               </article>

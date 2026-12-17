@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { CheckCircle2, X } from "lucide-react";
+import { CheckCircle2, ExternalLink, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import type { Project } from "@/data/resume";
 import { Tag } from "@/components/ui/Tag";
@@ -114,6 +114,19 @@ export function ProjectModal({ project, onClose }: Props) {
                     </li>
                   ))}
                 </ul>
+
+                {project.link && (
+                  <a
+                    href={project.link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-accent-fg transition-opacity hover:opacity-90"
+                  >
+                    View on {project.link.label}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                )}
 
                 {project.tech.length > 0 && (
                   <>

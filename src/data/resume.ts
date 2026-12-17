@@ -21,7 +21,6 @@ export type Profile = {
   intro: string;
   yearsOfExperience: string;
   location: string;
-  availability: string;
   email: string;
   phone: string;
   /** Phone number in E.164 format for the tel: link */
@@ -112,7 +111,6 @@ export const profile: Profile = {
     "Senior Mobile Engineer with 7+ years of experience building and shipping enterprise-scale mobile applications. I focus on Flutter, Dart and native iOS — from clean, testable architecture to App Store releases — and currently lead enterprise Flutter development at Dio Software Solutions in Dubai.",
   yearsOfExperience: "7+",
   location: "Dubai, United Arab Emirates",
-  availability: "Available to join immediately",
   email: "arunjayan04@gmail.com",
   phone: "+971 58 855 0906",
   phoneHref: "+971588550906",

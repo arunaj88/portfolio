@@ -9,7 +9,6 @@ import { HeroVisual } from "./HeroVisual";
 
 const stats = [
   { value: `${profile.yearsOfExperience} yrs`, label: "Mobile engineering" },
-  { value: "Immediate", label: "Availability to join" },
   { value: "Flutter & iOS", label: "Primary focus" },
 ];
 
@@ -40,13 +39,6 @@ export function Hero() {
             custom={0}
             className="mb-7 flex flex-wrap items-center gap-3"
           >
-            <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent-soft px-3 py-1.5 text-xs font-medium text-accent">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-pulse-ring absolute inline-flex h-full w-full rounded-full bg-accent" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-              </span>
-              {profile.availability}
-            </span>
             <span className="inline-flex items-center gap-1.5 text-xs text-muted">
               <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
               {profile.location}
@@ -106,7 +98,7 @@ export function Hero() {
             initial="hidden"
             animate="show"
             custom={5}
-            className="mt-12 grid max-w-xl grid-cols-3 gap-4 border-t border-line pt-6"
+            className="mt-12 grid max-w-md grid-cols-2 gap-4 border-t border-line pt-6"
           >
             {stats.map((s) => (
               <div key={s.label}>

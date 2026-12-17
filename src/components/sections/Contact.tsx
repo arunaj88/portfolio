@@ -100,7 +100,7 @@ export function Contact() {
       id="contact"
       eyebrow="Contact"
       title="Let's build something great together."
-      description="I'm available to join immediately and open to Senior Flutter, Senior Mobile and iOS engineering roles. The fastest way to reach me is by email or phone."
+      description="I'm open to Senior Flutter, Senior Mobile and iOS engineering roles. The fastest way to reach me is by email or phone."
     >
       <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr]">
         <Reveal className="space-y-4">
@@ -148,9 +148,7 @@ export function Contact() {
             </span>
             <div>
               <p className="text-xs uppercase tracking-wider text-subtle">Location</p>
-              <p className="mt-1 font-medium text-fg">{profile.location}</p>
-              <p className="mt-1 text-sm text-accent">{profile.availability}</p>
-            </div>
+              <p className="mt-1 font-medium text-fg">{profile.location}</p>            </div>
           </div>
 
           <SocialLinks className="pt-2" />

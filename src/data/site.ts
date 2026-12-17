@@ -10,7 +10,7 @@ export const siteConfig = {
   title: `${profile.name} — ${profile.title}`,
   shortTitle: profile.name,
   description:
-    "Senior Mobile Engineer with 7+ years building enterprise Flutter and iOS applications — Dart, Swift, scalable architecture, App Store releases and real-time messaging. Based in Dubai, available immediately.",
+    "Senior Mobile Engineer with 7+ years building enterprise Flutter and iOS applications — Dart, Swift, scalable architecture, App Store releases and real-time messaging. Based in Dubai.",
   keywords: [
     "Arun Jayakumar",
     "Senior Flutter Developer",

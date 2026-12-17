@@ -92,7 +92,7 @@ The downloaded file name is set by the `download="Arun_Jayakumar_Resume.pdf"` at
 ### Content (text, experience, skills, projects, education)
 Edit `src/data/resume.ts`. Every section reads from it, and TypeScript will flag missing fields.
 
-- **Profile / hero**: `profile` (name, title, headline, intro, availability, email, phone).
+- **Profile / hero**: `profile` (name, title, headline, intro, email, phone).
 - **About**: `aboutParagraphs` and `focusAreas`.
 - **Skills**: `skillGroups` (no proficiency percentages, by design).
 - **Experience**: `experiences` (first 5 highlights show; a "Show all" button reveals the rest).

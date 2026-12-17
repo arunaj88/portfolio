@@ -51,8 +51,6 @@ export default function OpengraphImage() {
         </div>
         <div style={{ display: "flex", gap: 16, fontSize: 22, color: "#9aa8bc" }}>
           <span>{profile.yearsOfExperience} years experience</span>
-          <span>·</span>
-          <span>{profile.availability}</span>
         </div>
       </div>
     ),

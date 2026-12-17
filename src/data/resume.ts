@@ -72,7 +72,7 @@ export type Experience = {
   tags: string[];
 };
 
-export type ProjectMockupKind = "chat" | "community" | "marketplace" | "finance" | "business" | "crm";
+export type ProjectMockupKind = "chat" | "community" | "marketplace" | "finance" | "business" | "crm" | "productivity";
 
 export type Project = {
   slug: string;
@@ -418,6 +418,27 @@ export const projects: Project[] = [
     tech: ["Flutter", "Dart", "Firebase", "SQLite"],
     mockup: "finance",
     accent: "emerald",
+  },
+  {
+    slug: "stride",
+    title: "Stride",
+    subtitle: "AI-assisted productivity & meal-prep app",
+    description:
+      "A Flutter productivity app that combines task planning with Gemini-generated meal plans, focus sessions and voice commands.",
+    overview:
+      "Stride brings daily planning and well-being into one app. Tasks can be scheduled into time slots, repeat daily or weekly, and be broken into sub-tasks. Google Gemini generates personalised 1-, 3- or 7-day meal plans from the user's weight, age and dietary preferences, along with a combined grocery list. It works offline and syncs with Firebase when a connection returns.",
+    features: [
+      "Scheduled tasks with recurring (daily / weekly) tasks and sub-tasks",
+      "AI meal plans for 1, 3 or 7 days with a combined grocery list (Google Gemini)",
+      "Pomodoro focus sessions and task analytics",
+      "Voice input and commands",
+      "Offline-first storage with Firebase sync",
+      "Firebase and Google sign-in, notifications and PDF export",
+      "Localised in English, Arabic and Malayalam",
+    ],
+    tech: ["Flutter", "Dart", "Firebase", "Gemini AI", "Provider", "Hive"],
+    mockup: "productivity",
+    accent: "cyan",
   },
 ];
 

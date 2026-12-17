@@ -5,6 +5,9 @@ import {
   Building2,
   Megaphone,
   UserRound,
+  Check,
+  Timer,
+  Utensils,
   Send,
   CalendarCheck,
   Heart,
@@ -231,6 +234,46 @@ function CrmScreen() {
   );
 }
 
+function ProductivityScreen() {
+  const tasks = [true, true, false];
+  return (
+    <div className="space-y-2.5">
+      <div className="space-y-1.5 rounded-lg border border-line p-2">
+        {tasks.map((done, i) => (
+          <div key={i} className="flex items-center gap-1.5">
+            <span
+              className="flex h-3 w-3 items-center justify-center rounded"
+              style={done ? { background: "var(--p-a)", color: "#04201d" } : { border: "1px solid var(--line)" }}
+            >
+              {done && <Check className="h-2 w-2" />}
+            </span>
+            <Bar w={`${70 - i * 12}%`} className={done ? "opacity-40" : ""} />
+          </div>
+        ))}
+      </div>
+      <div className="flex items-center gap-2 rounded-xl p-2" style={{ background: "linear-gradient(135deg,var(--p-a),var(--p-b))" }}>
+        <Utensils className="h-3.5 w-3.5 text-black/60" />
+        <div className="flex-1">
+          <div className="text-[7px] font-medium uppercase tracking-wider text-black/60">Meal plan</div>
+          <div className="mt-1 h-1.5 w-3/4 rounded-full bg-black/25" />
+        </div>
+      </div>
+      <div className="flex items-center gap-2 rounded-lg border border-line p-2">
+        <span
+          className="flex h-8 w-8 items-center justify-center rounded-full border-2"
+          style={{ borderColor: "var(--p-a)", color: "var(--p-a)" }}
+        >
+          <Timer className="h-3.5 w-3.5" />
+        </span>
+        <div className="flex-1 space-y-1">
+          <Bar w="55%" />
+          <Bar w="35%" className="opacity-60" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const screens: Record<Project["mockup"], () => React.ReactElement> = {
   chat: ChatScreen,
   community: CommunityScreen,
@@ -238,6 +281,7 @@ const screens: Record<Project["mockup"], () => React.ReactElement> = {
   finance: FinanceScreen,
   business: BusinessScreen,
   crm: CrmScreen,
+  productivity: ProductivityScreen,
 };
 
 /** Conceptual phone mockup — illustrative only, not a real screenshot. */

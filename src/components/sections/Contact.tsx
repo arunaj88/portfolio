@@ -11,6 +11,10 @@ import { SocialLinks } from "@/components/ui/SocialLinks";
 type FormState = { name: string; email: string; company: string; message: string };
 type Errors = Partial<Record<keyof FormState, string>>;
 
+// Web3Forms access key (safe to be public: it can only send mail to my own inbox).
+// Get one free at https://web3forms.com by entering the email that should receive messages.
+const WEB3FORMS_ACCESS_KEY = "6db16d34-aabc-4118-87fe-1d1d5200d218";
+
 const initial: FormState = { name: "", email: "", company: "", message: "" };
 
 function validate(v: FormState): Errors {
@@ -26,7 +30,7 @@ export function Contact() {
   const [values, setValues] = useState<FormState>(initial);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const [honey, setHoney] = useState("");
+  const [honey, setHoney] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const update = (key: keyof FormState) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -47,24 +51,23 @@ export function Contact() {
     const subject = `Portfolio contact from ${values.name.trim()}${values.company.trim() ? ` — ${values.company.trim()}` : ""}`;
     setStatus("sending");
     try {
-      // Sends straight to my inbox via FormSubmit (no backend or mail app needed).
-      const res = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
+      // Sends straight to my inbox via Web3Forms (no backend or mail app needed).
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject,
+          from_name: "Portfolio contact form",
           name: values.name.trim(),
           email: values.email.trim(),
           company: values.company.trim() || "—",
           message: values.message.trim(),
-          _subject: subject,
-          _replyto: values.email.trim(),
-          _template: "table",
-          _captcha: "false",
-          _honey: honey,
+          botcheck: honey,
         }),
       });
-      const data = (await res.json().catch(() => ({}))) as { success?: string | boolean };
-      if (!res.ok || String(data.success) !== "true") throw new Error("send failed");
+      const data = (await res.json().catch(() => ({}))) as { success?: boolean };
+      if (!res.ok || data.success !== true) throw new Error("send failed");
       setValues(initial);
       setStatus("sent");
     } catch {
@@ -231,14 +234,13 @@ export function Contact() {
               )}
             </div>
 
-            {/* Honeypot: hidden from people, bots fill it in and FormSubmit drops the message. */}
+            {/* Honeypot: hidden from people, bots fill it in and Web3Forms drops the message. */}
             <input
-              type="text"
-              name="_honey"
-              value={honey}
-              onChange={(e) => setHoney(e.target.value)}
+              type="checkbox"
+              name="botcheck"
+              checked={honey}
+              onChange={(e) => setHoney(e.target.checked)}
               tabIndex={-1}
-              autoComplete="off"
               aria-hidden="true"
               className="hidden"
             />

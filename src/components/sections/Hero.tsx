@@ -9,7 +9,7 @@ import { HeroVisual } from "./HeroVisual";
 
 const stats = [
   { value: `${profile.yearsOfExperience} yrs`, label: "Mobile engineering" },
-  { value: "40,000+", label: "Users served in current role" },
+  { value: "Immediate", label: "Availability to join" },
   { value: "Flutter & iOS", label: "Primary focus" },
 ];
 

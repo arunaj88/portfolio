@@ -106,7 +106,7 @@ export const profile: Profile = {
   title: "Senior Mobile Engineer – Flutter & iOS",
   headline: "Building Scalable Mobile Experiences with Flutter & iOS",
   intro:
-    "Senior Mobile Engineer with 7+ years of experience building and shipping enterprise-scale mobile applications. I focus on Flutter, Dart and native iOS — from clean, testable architecture to App Store releases — and currently lead enterprise Flutter applications serving a user base of 40,000+.",
+    "Senior Mobile Engineer with 7+ years of experience building and shipping enterprise-scale mobile applications. I focus on Flutter, Dart and native iOS — from clean, testable architecture to App Store releases — and currently lead enterprise Flutter development at Dio Software Solutions in Dubai.",
   yearsOfExperience: "7+",
   location: "Dubai, United Arab Emirates",
   availability: "Available to join immediately",
@@ -124,7 +124,7 @@ export const profile: Profile = {
 
 export const aboutParagraphs: string[] = [
   "I'm a Senior Mobile Engineer with 7+ years of experience designing, building and maintaining enterprise mobile applications. My primary focus is Flutter and Dart, with deep hands-on experience in native iOS — Swift, UIKit, SwiftUI, Xcode and CocoaPods.",
-  "At Dio Software Solutions in Dubai, I lead the design and development of enterprise Flutter applications with a primary focus on iOS, serving a user base of 40,000+. I own the full iOS release cycle — builds, certificates, provisioning profiles, code signing, TestFlight and App Store deployments.",
+  "At Dio Software Solutions in Dubai, I lead the design and development of enterprise Flutter applications with a primary focus on iOS. I own the full iOS release cycle — builds, certificates, provisioning profiles, code signing, TestFlight and App Store deployments.",
   "Beyond shipping features, I care about maintainable architecture, automated testing and CI/CD quality gates, mentoring engineers through coaching and code reviews, and using generative AI tools responsibly — with rigorous verification of everything they produce.",
 ];
 
@@ -253,7 +253,7 @@ export const experiences: Experience[] = [
     end: "Present",
     current: true,
     summary:
-      "Lead the design, development and maintenance of enterprise mobile applications using Flutter and Dart, with a primary focus on iOS, serving a user base of 40,000+.",
+      "Lead the design, development and maintenance of enterprise mobile applications using Flutter and Dart, with a primary focus on iOS.",
     highlights: [
       "Build reusable, scalable, high-performance UI components and widget libraries aligned with Apple Human Interface Guidelines.",
       "Manage the full iOS release cycle: Xcode builds, provisioning profiles, certificates, code signing, TestFlight distribution and App Store deployments.",

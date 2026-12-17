@@ -1,4 +1,3 @@
-import { Users } from "lucide-react";
 import { aboutParagraphs, focusAreas, profile } from "@/data/resume";
 import { Section } from "@/components/ui/Section";
 import { Reveal, RevealItem } from "@/components/ui/Reveal";
@@ -18,18 +17,6 @@ export function About() {
               {p}
             </p>
           ))}
-
-          <div className="card mt-8 flex items-center gap-4 p-5">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent-soft text-accent">
-              <Users className="h-6 w-6" aria-hidden="true" />
-            </span>
-            <div>
-              <p className="font-display text-2xl font-semibold text-fg">40,000+ users</p>
-              <p className="text-sm text-muted">
-                served by the enterprise Flutter applications I lead at Dio Software Solutions (current role).
-              </p>
-            </div>
-          </div>
 
           <p className="text-sm text-subtle">
             Languages: {profile.languages.join(", ")}

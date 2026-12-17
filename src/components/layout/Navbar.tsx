@@ -16,6 +16,25 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  // Section to scroll to once the mobile menu has finished closing. Scrolling while the
+  // menu unmounts the tapped link cancels the browser's smooth scroll, so we wait.
+  const pendingTarget = useRef<string | null>(null);
+
+  const goToSection = (id: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    pendingTarget.current = id;
+    setOpen(false);
+  };
+
+  const scrollToPending = () => {
+    const id = pendingTarget.current;
+    pendingTarget.current = null;
+    if (!id) return;
+    const el = document.getElementById(id);
+    if (!el) return;
+    history.pushState(null, "", `#${id}`);
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -113,7 +132,7 @@ export function Navbar() {
         </div>
       </nav>
 
-      <AnimatePresence>
+      <AnimatePresence onExitComplete={scrollToPending}>
         {open && (
           <motion.div
             id="mobile-menu"
@@ -129,7 +148,7 @@ export function Navbar() {
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
-                    onClick={() => setOpen(false)}
+                    onClick={goToSection(item.id)}
                     aria-current={active === item.id ? "true" : undefined}
                     className={`block rounded-xl px-4 py-3 text-base transition-colors ${
                       active === item.id ? "bg-surface-2 text-fg" : "text-muted hover:bg-surface-2 hover:text-fg"

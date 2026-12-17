@@ -25,7 +25,8 @@ function validate(v: FormState): Errors {
 export function Contact() {
   const [values, setValues] = useState<FormState>(initial);
   const [errors, setErrors] = useState<Errors>({});
-  const [status, setStatus] = useState<"idle" | "opened">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [honey, setHoney] = useState("");
   const [copied, setCopied] = useState(false);
 
   const update = (key: keyof FormState) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -33,8 +34,9 @@ export function Contact() {
     if (errors[key]) setErrors((er) => ({ ...er, [key]: undefined }));
   };
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (status === "sending") return;
     const found = validate(values);
     setErrors(found);
     if (Object.keys(found).length > 0) {
@@ -42,22 +44,32 @@ export function Contact() {
       document.getElementById(`contact-${first}`)?.focus();
       return;
     }
-    const subject = `Opportunity for ${profile.name}${values.company ? ` — ${values.company}` : ""}`;
-    const body = [
-      `Hi ${profile.name.split(" ")[0]},`,
-      "",
-      values.message.trim(),
-      "",
-      "—",
-      values.name.trim(),
-      values.company.trim() ? values.company.trim() : null,
-      values.email.trim(),
-    ]
-      .filter((l) => l !== null)
-      .join("\n");
-    // No backend: hand off to the visitor's email app with everything prefilled.
-    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setStatus("opened");
+    const subject = `Portfolio contact from ${values.name.trim()}${values.company.trim() ? ` — ${values.company.trim()}` : ""}`;
+    setStatus("sending");
+    try {
+      // Sends straight to my inbox via FormSubmit (no backend or mail app needed).
+      const res = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: values.name.trim(),
+          email: values.email.trim(),
+          company: values.company.trim() || "—",
+          message: values.message.trim(),
+          _subject: subject,
+          _replyto: values.email.trim(),
+          _template: "table",
+          _captcha: "false",
+          _honey: honey,
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { success?: string | boolean };
+      if (!res.ok || String(data.success) !== "true") throw new Error("send failed");
+      setValues(initial);
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
   };
 
   const copyEmail = async () => {
@@ -219,19 +231,36 @@ export function Contact() {
               )}
             </div>
 
+            {/* Honeypot: hidden from people, bots fill it in and FormSubmit drops the message. */}
+            <input
+              type="text"
+              name="_honey"
+              value={honey}
+              onChange={(e) => setHoney(e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="hidden"
+            />
+
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <p id="contact-form-note" className="text-xs leading-relaxed text-subtle sm:max-w-[60%]">
-                This form opens your email app with the message prefilled — nothing is sent until you press send there.
+                Your message is sent straight to my inbox. I usually reply within a day.
               </p>
-              <Button type="submit" className="shrink-0">
-                <Send className="h-4 w-4" aria-hidden="true" /> Open in email app
+              <Button type="submit" className="shrink-0" disabled={status === "sending"}>
+                <Send className="h-4 w-4" aria-hidden="true" /> {status === "sending" ? "Sending…" : "Send message"}
               </Button>
             </div>
 
             <div aria-live="polite">
-              {status === "opened" && (
+              {status === "sent" && (
                 <p className="rounded-xl border border-accent/30 bg-accent-soft px-4 py-3 text-sm text-fg">
-                  Your email app should now be open with a draft. If nothing happened, email me directly at{" "}
+                  Thanks! Your message has been sent. I&apos;ll get back to you soon.
+                </p>
+              )}
+              {status === "error" && (
+                <p className="rounded-xl border border-red-400/40 bg-red-400/10 px-4 py-3 text-sm text-fg">
+                  Sorry, the message couldn&apos;t be sent. Please try again, or email me directly at{" "}
                   <a href={`mailto:${profile.email}`} className="font-medium text-accent underline-offset-2 hover:underline">
                     {profile.email}
                   </a>
